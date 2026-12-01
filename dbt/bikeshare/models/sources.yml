@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: trips
+        description: Citi Bike trip CSVs, all columns as text, partitioned by _source_month.
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 45, period: day}
+      - name: station_information_snapshots
+        description: Full JSON snapshots of the GBFS station_information feed.
+      - name: station_status_events
+        description: Every station-status observation received from the stream.
+        loaded_at_field: ingested_at
+        freshness:
+          warn_after: {count: 15, period: minute}
+          error_after: {count: 2, period: hour}
+
+  - name: stream
+    schema: stream
+    tables:
+      - name: station_status_5min
+        description: 5-minute window aggregates written by the streaming consumer.

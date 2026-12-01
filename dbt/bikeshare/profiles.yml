@@ -1,0 +1,23 @@
+bikeshare:
+  target: local
+  outputs:
+    # From your laptop (warehouse exposed on port 5433)
+    local:
+      type: postgres
+      host: localhost
+      port: 5433
+      user: bikeshare
+      password: "{{ env_var('WAREHOUSE_PASSWORD', 'bikeshare') }}"
+      dbname: bikeshare
+      schema: analytics
+      threads: 4
+    # From inside the Airflow containers
+    docker:
+      type: postgres
+      host: warehouse
+      port: 5432
+      user: bikeshare
+      password: "{{ env_var('WAREHOUSE_PASSWORD', 'bikeshare') }}"
+      dbname: bikeshare
+      schema: analytics
+      threads: 4

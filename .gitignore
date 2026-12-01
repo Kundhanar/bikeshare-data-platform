@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+data/
+logs/
+dbt/bikeshare/target/
+dbt/bikeshare/dbt_packages/
+dbt/bikeshare/logs/
+.pytest_cache/

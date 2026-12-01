@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_station
+    columns:
+      - name: station_id
+        tests: [unique, not_null]
+      - name: short_name
+        tests:
+          - unique:
+              config:
+                severity: warn
+
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [unique, not_null]
+
+  - name: fct_trips
+    description: One row per trip, joined to the station dimension.
+    columns:
+      - name: ride_id
+        tests: [unique, not_null]
+      - name: started_date
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+      - name: start_station_key
+        description: Null when the trip's station no longer exists in the live feed.
+        tests:
+          - relationships:
+              to: ref('dim_station')
+              field: station_id
+              config:
+                severity: warn
+
+  - name: agg_station_daily
+    tests:
+      - unique_combination:
+          columns: [station_short_name, activity_date]
+
+  - name: station_health_daily
+    columns:
+      - name: station_id
+        tests: [not_null]

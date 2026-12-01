@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: One row per trip, typed and deduplicated on ride_id.
+    columns:
+      - name: ride_id
+        tests: [unique, not_null]
+      - name: started_at
+        tests: [not_null]
+      - name: member_casual
+        tests:
+          - accepted_values:
+              values: ["member", "casual"]
+      - name: rideable_type
+        tests:
+          - accepted_values:
+              values: ["classic_bike", "electric_bike", "docked_bike"]
+              config:
+                severity: warn
+
+  - name: stg_stations
+    description: Current station list from the latest GBFS snapshot.
+    columns:
+      - name: station_id
+        tests: [unique, not_null]
